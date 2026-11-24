@@ -1,0 +1,43 @@
+name: ci
+
+# Every example installs from its lockfile and type-checks or compiles. Nothing here calls Alexein or a model.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install and compile every Python example
+        run: |
+          for project in $(git ls-files '*pyproject.toml'); do
+            dir=$(dirname "$project")
+            echo "::group::$dir"
+            (cd "$dir" && uv sync --locked && uv run python -c "import compileall, re, sys; sys.exit(not compileall.compile_dir('.', quiet=1, rx=re.compile(r'[/\\\\]\\.venv')))")
+            echo "::endgroup::"
+          done
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install and type-check every TypeScript example
+        run: |
+          for pkg in $(git ls-files '*package.json'); do
+            dir=$(dirname "$pkg")
+            echo "::group::$dir"
+            (cd "$dir" && npm ci && npm run typecheck)
+            echo "::endgroup::"
+          done

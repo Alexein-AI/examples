@@ -1,0 +1,5 @@
+[project]
+name = "alexein-documents-qa"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["alexein>=0.3.4", "openai>=2"]

@@ -1,0 +1,5 @@
+[project]
+name = "alexein-langgraph"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["alexein[langgraph]>=0.3.4", "langchain-openai>=1.0"]
