@@ -4,6 +4,16 @@ Import a Mem0 export into Alexein: each Mem0 user becomes an app user, and each 
 date, session, categories and metadata. Then check that every item arrived. `sample-export.json` is a small
 made-up export to try it with, so no Mem0 account is needed.
 
+Moving a Mem0 Platform account? One command reads it and imports every user, with the same item ids as this
+script, so you need no export file and the two never copy each other:
+
+```bash
+export MEM0_API_KEY=m0-... ALEXEIN_API_KEY=tm_...
+npx @alexein/cli import mem0          # or: uvx alexein-cli import mem0
+```
+
+This example is for a file: an export, or `get_all` from Mem0's open-source library, which has no account to read.
+
 ## You need
 
 - Python 3.10 or newer and [uv](https://docs.astral.sh/uv/)
@@ -48,7 +58,7 @@ status is `unknown`.
 | `run_id` / `session_id` | `session` |
 | `categories`, `agent_id` | `about` tags, such as `category:food` and `agent:support-bot` |
 | `expiration_date` | `expires` |
-| `metadata` | `metadata`, with `mem0_id` added |
+| `metadata` | `metadata`, with `source` and `mem0_id` added |
 
 The client sends up to 500 items a request and retries when asked to slow down. `check` asks `status` about every
 item id: `stored` items are searchable, and `processed` ones have had facts learned from them too.
@@ -58,5 +68,5 @@ you import it.
 
 ## Learn more
 
-- [Migrating from Mem0](https://docs.alexein.ai/guides/migrate-from-mem0)
+- [Move from Mem0](https://docs.alexein.ai/guides/migrate-from-mem0)
 - [Facts & timing](https://docs.alexein.ai/concepts/facts)

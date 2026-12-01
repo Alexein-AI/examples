@@ -35,7 +35,7 @@ def item_for(m: dict) -> dict:
         about.append(f"agent:{m['agent_id']}")
     if about:
         item["about"] = about[:20]
-    item["metadata"] = {**(m.get("metadata") or {}), "mem0_id": m["id"]}
+    item["metadata"] = {**(m.get("metadata") or {}), "source": "mem0", "mem0_id": m["id"]}
     return item
 
 
