@@ -65,8 +65,6 @@ function systemPrompt(found: SearchResult): string {
     else if (m.type === "fact") lines.push(`[${++n}] ${m.text}`);
     else lines.push(`[${++n}] (${m.date?.slice(0, 10) ?? "undated"}) ${m.text}`);
   }
-  if (found.answerable === false)
-    lines.push("", "Memory does not seem to hold an answer to this: if it is asked about, say you don't remember.");
   const quoted = lines.length ? lines.join("\n").replaceAll("</memory>", "</ memory>") : "Nothing yet.";
   return [
     "You are a helpful assistant that remembers the user across conversations. Keep replies short.",
