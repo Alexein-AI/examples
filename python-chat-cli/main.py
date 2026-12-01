@@ -33,6 +33,8 @@ def render(result: SearchResult) -> str:
     if result.notes:
         parts.append("How to read the memory:\n" + "\n".join(f"- {n}" for n in result.notes))
     parts.append("Memories:\n" + "\n".join(lines))
+    if result.answerable is False:
+        parts.append("Memory does not seem to hold the answer to this. Say so.")
     quoted = "\n\n".join(parts).replace("</memory>", "</ memory>")  # quoted text can't close the tag
     return f"<memory>\n{quoted}\n</memory>"
 
