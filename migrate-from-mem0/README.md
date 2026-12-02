@@ -8,7 +8,7 @@ Moving a Mem0 Platform account? One command reads it and imports every user, wit
 script, so you need no export file and the two never copy each other:
 
 ```bash
-export MEM0_API_KEY=m0-... ALEXEIN_API_KEY=tm_...
+export MEM0_API_KEY=m0-... ALEXEIN_API_KEY=ax_...
 npx @alexein/cli import mem0          # or: uvx alexein-cli import mem0
 ```
 
