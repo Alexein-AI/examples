@@ -18,7 +18,15 @@ npm start -- "I've just started learning the cello, and my teacher is called Mar
 npm start -- "What instrument am I learning, and who teaches me?"
 ```
 
-Each run is a new conversation. The second one recalls what was said in the first.
+Each run is a new conversation. The second one recalls what was said in the first:
+
+```text
+you> I've just started learning the cello, and my teacher is called Marta.
+assistant> Nice — congratulations! Want a quick beginner practice plan, a few warm-ups (posture, bow hold, long tones), or some easy pieces to work on? [...]
+
+you> What instrument am I learning, and who teaches me?
+assistant> You're learning the cello, and your teacher is Marta.
+```
 
 `APP_USER_ID` picks whose memory to use (default `langchain-user`), and `OPENAI_MODEL` the model (default
 `gpt-5-mini`).

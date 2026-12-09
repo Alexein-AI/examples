@@ -22,14 +22,14 @@ Each run is a new conversation. The second one recalls what was said in the firs
 
 ```text
 you> I work at Acme as a data engineer, and my manager is Priya.
-assistant> Thanks: you work at Acme as a data engineer and your manager is Priya.
+assistant> Thanks — noted that you work at Acme as a data engineer and your manager is Priya. Would you like me to remember that for future conversations?
 
 you> Who's my manager, and where do I work?
-assistant> You work at Acme, and your manager is Priya.
+assistant> Your manager is Priya, and you work at Acme as a data engineer.
 ```
 
 `APP_USER_ID` picks whose memory to use (default `google-adk-user`), and `OPENAI_MODEL` the model (default
-`gpt-5-mini`). Any model name ADK knows works too, such as `gemini-2.5-flash` with `GOOGLE_API_KEY` set.
+`gpt-5-mini`). Any model name ADK knows works too.
 
 ## How it works
 

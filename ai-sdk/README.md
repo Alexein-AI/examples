@@ -20,9 +20,9 @@ npm start -- "What does my daughter Mia love, and when does she turn seven?"
 ```
 
 ```text
-Nice to meet you, Lena! Happy early birthday to Mia - a dinosaur party sounds perfect.
+Nice to meet you, Lena — happy early birthday to Mia! I can help with dinosaur-themed ideas (party plans, games, cake, decorations, favors, invitations or gift suggestions). [...]
 
-Mia loves dinosaurs, and she turns seven on 3 February.
+Mia loves dinosaurs, and she turns seven on February 3.
 ```
 
 Each run is a new conversation, so the second answer can only come from memory. Set `OPENAI_MODEL` in `.env` to
