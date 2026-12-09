@@ -19,22 +19,22 @@ npm start -- "What does my daughter Mia love, and when does she turn seven?"
 ```
 
 ```text
-Nice to meet you, Lena! Happy early birthday to Mia - a dinosaur party sounds perfect.
+Hi Lena — happy early to Mia! I can help plan a dinosaur-themed 7th birthday. [...]
 
 Mia loves dinosaurs, and she turns seven on 3 February.
 ```
 
-Each run is a new conversation, on a thread of its own, so the second answer can only come from memory. Set
+Each run is a new conversation, so the second answer can only come from memory. Set
 `OPENAI_MODEL` in `.env` to use a model other than `gpt-5-mini`.
 
 ## How it works
 
 [`main.ts`](main.ts) uses `AlexeinMemory` from `@alexein/sdk/mastra`, a Mastra processor. In the agent's
 `inputProcessors`, it searches memory once a turn with your message and adds what it finds as a system message,
-which is never saved to the thread. In its `outputProcessors`, it saves your message and the answer once the turn
-is done. `memory.tools()` also gives the agent `memory_search` and `memory_open`, for when it wants to look
-further. Whose memory is read is the call's `memory.resource`, set by the code (`APP_USER_ID`, default
-`mastra-user`), never by the model.
+which is never saved with the conversation. In its `outputProcessors`, it saves your message and the answer once
+the turn is done. `memory.tools()` also gives the agent `memory_search` and `memory_open`, for when it wants to
+look further. Whose memory is read is the run's resource, `MASTRA_RESOURCE_ID_KEY` in the request context, set by
+the code (`APP_USER_ID`, default `mastra-user`), never by the model.
 
 ## Learn more
 

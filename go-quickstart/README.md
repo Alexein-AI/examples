@@ -19,9 +19,9 @@ go run .
 ```text
 Added one message for quickstart-alice.
 
-Where a value changed, the newest one is the answer - unless it was only a goal, an offer, or another thing of the same name.
+Where a value changed, the newest is the answer - unless it was only a goal, an offer, or another thing of the same name.
 
-- 2026-11-24: I just moved to Lisbon from Berlin for the new job at Acme.
+- 2026-12-09: I just moved to Lisbon from Berlin for the new job at Acme.
 ```
 
 ## How it works
