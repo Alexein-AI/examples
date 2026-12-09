@@ -41,3 +41,19 @@ jobs:
             (cd "$dir" && npm ci && npm run typecheck)
             echo "::endgroup::"
           done
+
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Build and vet every Go example
+        run: |
+          for mod in $(git ls-files '*go.mod'); do
+            dir=$(dirname "$mod")
+            echo "::group::$dir"
+            (cd "$dir" && go vet ./... && go build ./...)
+            echo "::endgroup::"
+          done
