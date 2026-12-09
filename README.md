@@ -18,6 +18,7 @@ and need an OpenAI key; set `OPENAI_MODEL` in `.env` to use a model other than `
 | Example | What it shows | Language |
 | --- | --- | --- |
 | [quickstart](quickstart) | Add, search and forget for one app user | Python, TypeScript |
+| [go-quickstart](go-quickstart) | Add and search for one app user, from Go | Go |
 | [nextjs-chat](nextjs-chat) | A chat app where each user has their own memory, with the sources of each answer shown under it | TypeScript |
 | [python-chat-cli](python-chat-cli) | The chat loop in a terminal: search before each reply, save each turn after it | Python |
 | [openai-tools](openai-tools) | The model decides when to search and what to save, with plain function calling | Python, TypeScript |
@@ -28,6 +29,15 @@ and need an OpenAI key; set `OPENAI_MODEL` in `.env` to use a model other than `
 | --- | --- | --- |
 | [langgraph](langgraph) | A graph that recalls before the model and remembers after it | Python, TypeScript |
 | [openai-agents](openai-agents) | An OpenAI Agents SDK agent that knows what the user said in earlier runs | Python, TypeScript |
+| [langchain](langchain) | A LangChain `create_agent` agent with one memory middleware | Python, TypeScript |
+| [ai-sdk](ai-sdk) | The Vercel AI SDK with a memory middleware and memory tools | TypeScript |
+| [mastra](mastra) | A Mastra agent that recalls before the model and remembers after the turn | TypeScript |
+| [google-adk](google-adk) | A Google ADK agent whose memory service is Alexein | Python |
+| [pydantic-ai](pydantic-ai) | A Pydantic AI agent with memory as one capability | Python |
+| [llama-index](llama-index) | A LlamaIndex agent with a memory block | Python |
+| [agno](agno) | An Agno agent with memory hooks and a memory toolkit | Python |
+| [strands](strands) | A Strands agent with a memory hook provider | Python |
+| [microsoft-agent-framework](microsoft-agent-framework) | A Microsoft Agent Framework agent with a memory context provider | Python |
 | [crewai](crewai) | A crew whose memory is the user's | Python |
 | [livekit-voice](livekit-voice) | A voice agent that remembers what the caller said in earlier calls | Python |
 | [n8n-workflow](n8n-workflow) | A workflow to import, with an AI Agent that has long-term memory | n8n |
@@ -46,8 +56,9 @@ and need an OpenAI key; set `OPENAI_MODEL` in `.env` to use a model other than `
 
 ## Running them
 
-- **Python** examples use [uv](https://docs.astral.sh/uv/): `uv run --env-file .env <file>.py`. Python 3.10 or newer.
-- **TypeScript** examples need Node 20 or newer: `npm install`, then `npm start` (or `npm run dev` for Next.js).
+- **Python** examples use [uv](https://docs.astral.sh/uv/): `uv run --env-file .env <file>.py`. Python 3.11 or newer.
+- **TypeScript** examples need Node 20 or newer (Mastra 22.13): `npm install`, then `npm start` (or `npm run dev` for Next.js).
+- **Go** examples need Go 1.22 or newer: `go run .`.
 - Keys stay in `.env`, which git ignores. Keep the Alexein key on your server, never in a browser.
 
 Each example names its app users with ids of its own, such as `chat-demo-user`. What it adds stays in your project
