@@ -1,0 +1,5 @@
+[project]
+name = "alexein-pydantic-ai"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["alexein[pydantic-ai]>=0.3.9", "pydantic-ai-slim[openai]>=2.77"]

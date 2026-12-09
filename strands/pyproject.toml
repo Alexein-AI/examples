@@ -1,0 +1,5 @@
+[project]
+name = "alexein-strands"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["alexein[strands]>=0.3.9", "strands-agents[openai]>=1.62"]
