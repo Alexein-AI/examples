@@ -22,10 +22,10 @@ Each run is a new conversation. The second one recalls what was said in the firs
 
 ```text
 you> I work at Acme as a data engineer, and my manager is Priya.
-assistant> Thanks: you work at Acme as a data engineer and your manager is Priya.
+assistant> Thanks — noted. You’re a data engineer at Acme and your manager is Priya. Would you like me to remember this for future chats or use it now (for tailoring advice, drafts, etc.)?
 
 you> Who's my manager, and where do I work?
-assistant> You work at Acme, and your manager is Priya.
+assistant> Your manager is Priya, and you work at Acme. Would you like me to remember any other details or update this?
 ```
 
 `APP_USER_ID` picks whose memory to use (default `llama-index-user`), and `OPENAI_MODEL` the model (default

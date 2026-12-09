@@ -4,6 +4,7 @@
 //   npm start -- "What does my daughter Mia love, and when does she turn seven?"
 import { AlexeinMemory } from "@alexein/sdk/mastra";
 import { Agent } from "@mastra/core/agent";
+import { MASTRA_RESOURCE_ID_KEY, MASTRA_THREAD_ID_KEY, RequestContext } from "@mastra/core/request-context";
 
 const memory = new AlexeinMemory(); // reads ALEXEIN_API_KEY
 const agent = new Agent({
@@ -16,11 +17,13 @@ const agent = new Agent({
   tools: memory.tools(), // memory_search and memory_open, for when the model wants more
 });
 
-// Whose memory is read is decided by your code: the run's resource, never the model.
+// Whose memory is read is decided by your code: the run's resource, never the model. Each run is a new conversation.
 const userId = process.env.APP_USER_ID ?? "mastra-user";
 const message = process.argv.slice(2).join(" ") || "What do you remember about me?";
+const requestContext = new RequestContext([
+  [MASTRA_RESOURCE_ID_KEY, userId],
+  [MASTRA_THREAD_ID_KEY, crypto.randomUUID()],
+]);
 
-const result = await agent.generate(message, {
-  memory: { resource: userId, thread: crypto.randomUUID() },
-});
+const result = await agent.generate(message, { requestContext });
 console.log(result.text);

@@ -17,7 +17,15 @@ uv run --env-file .env main.py "I've just started learning the cello, and my tea
 uv run --env-file .env main.py "What instrument am I learning, and who teaches me?"
 ```
 
-Each run is a new conversation. The second one recalls what was said in the first.
+Each run is a new conversation. The second one recalls what was said in the first:
+
+```text
+you> I've just started learning the cello, and my teacher is called Marta.
+assistant> Nice — congrats on starting the cello, and Marta sounds like a great teacher. [...]
+
+you> What instrument am I learning, and who teaches me?
+assistant> You're learning the cello, and your teacher is Marta.
+```
 
 `APP_USER_ID` picks whose memory to use (default `langchain-user`), and `OPENAI_MODEL` the model (default
 `gpt-5-mini`).

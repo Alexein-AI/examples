@@ -22,10 +22,10 @@ Each run is a new agent and a new conversation. The second one recalls what was 
 
 ```text
 you> I work at Acme as a data engineer, and my manager is Priya.
-assistant> Got it: you're a data engineer at Acme, and Priya is your manager.
+assistant> Got it — you’re a data engineer at Acme and your manager is Priya. Would you like me to remember that for future conversations?
 
 you> Who's my manager, and where do I work?
-assistant> You work at Acme, and your manager is Priya.
+assistant> You work at Acme as a data engineer, and your manager is Priya. Want me to remember anything else or update that?
 ```
 
 `APP_USER_ID` picks whose memory to use (default `strands-user`), and `OPENAI_MODEL` the model (default
