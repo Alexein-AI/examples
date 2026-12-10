@@ -7,8 +7,8 @@ about you, and saves what you tell it.
 ## You need
 
 - Python 3.10 or newer and [uv](https://docs.astral.sh/uv/)
-- A personal key with read and write access, from [My memory › Keys](https://memory.alexein.ai/memory/keys) (not a
-  project key from the console)
+- A personal key with read and write access, from [Personal memory › Personal keys](https://app.alexein.ai/memory/keys)
+  (not a project key from the console)
 - An OpenAI API key
 
 ## Run it
