@@ -11,11 +11,10 @@ from flask import Flask, abort, jsonify, request
 from openai import OpenAI
 
 MODEL = os.environ.get("OPENAI_MODEL", "gpt-5-mini")
-memory = Memory()  # the read and write key stays here, on the server, never in a browser or an app
+memory = Memory()
 model = OpenAI()
 app = Flask(__name__)
 
-# Replace with your auth. Two demo sign-in tokens stand in for your sessions here.
 SESSIONS = {"demo-token-alice": "backend-demo-alice", "demo-token-bob": "backend-demo-bob"}
 
 
@@ -69,7 +68,7 @@ def what_memory_holds():
     user = signed_in_user()
     try:
         items = user.items(limit=20).items
-    except NotFoundError:  # nothing added for this user yet
+    except NotFoundError:
         items = []
     return jsonify(items=[{"id": i.id, "text": i.text, "at": i.at, "session": i.session} for i in items])
 
@@ -80,6 +79,6 @@ def erase_memory():
     user = signed_in_user()
     try:
         deleted = user.delete()
-    except NotFoundError:  # nothing was ever added for this user
+    except NotFoundError:
         return jsonify(user=user.id, deleted=False)
-    return jsonify(deleted.raw)  # keep this answer with the date, as proof
+    return jsonify(deleted.raw)

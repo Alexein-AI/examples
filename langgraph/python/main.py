@@ -9,7 +9,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 from langgraph.graph import END, START, StateGraph
 
-USER_ID = os.environ.get("APP_USER_ID", "langgraph-user")  # whose memory: set by your code, never the model
+USER_ID = os.environ.get("APP_USER_ID", "langgraph-user")
 
 memory = AlexeinMemory()
 model = ChatOpenAI(model=os.environ.get("OPENAI_MODEL", "gpt-5-mini"))
@@ -21,9 +21,9 @@ def agent(state: MemoryState) -> dict:
 
 
 builder = StateGraph(MemoryState, context_schema=MemoryContext)
-builder.add_node("recall", memory.recall)  # what memory holds for the latest message
+builder.add_node("recall", memory.recall)
 builder.add_node("agent", agent)
-builder.add_node("remember", memory.remember)  # save the turn
+builder.add_node("remember", memory.remember)
 builder.add_edge(START, "recall")
 builder.add_edge("recall", "agent")
 builder.add_edge("agent", "remember")
@@ -34,7 +34,7 @@ if __name__ == "__main__":
     message = " ".join(sys.argv[1:]) or "What do you remember about me?"
     out = graph.invoke(
         {"messages": [HumanMessage(message)]},
-        config={"configurable": {"thread_id": f"conv-{uuid.uuid4().hex[:8]}"}},  # each run, a new conversation
+        config={"configurable": {"thread_id": f"conv-{uuid.uuid4().hex[:8]}"}},
         context={"user_id": USER_ID},
     )
     print(f"you> {message}\nassistant> {out['messages'][-1].text}")

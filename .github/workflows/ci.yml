@@ -1,7 +1,5 @@
 name: ci
 
-# Every example installs from its lockfile and type-checks or compiles. Nothing here calls Alexein or a model.
-
 on:
   push:
     branches: [main]

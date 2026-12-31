@@ -35,7 +35,7 @@ def render(result: SearchResult) -> str:
     parts.append("Memories:\n" + "\n".join(lines))
     if result.answerable is False:
         parts.append("Memory does not seem to hold the answer to this. Say so.")
-    quoted = "\n\n".join(parts).replace("</memory>", "</ memory>")  # quoted text can't close the tag
+    quoted = "\n\n".join(parts).replace("</memory>", "</ memory>")
     return f"<memory>\n{quoted}\n</memory>"
 
 
@@ -47,7 +47,7 @@ def main() -> None:
 
     memory = Memory().user(args.user)
     model = OpenAI()
-    conversation = f"chat-{uuid.uuid4().hex[:8]}"  # each run is a new conversation
+    conversation = f"chat-{uuid.uuid4().hex[:8]}"
     history: list[dict] = []
     turn = 0
     print(f"Chatting as {args.user}. Ctrl-D to quit.\n")
@@ -61,10 +61,8 @@ def main() -> None:
         if not message:
             continue
 
-        # 1. Search before replying, with the user's own words.
         found = memory.search(message)
 
-        # 2. Answer from what memory found and this conversation so far.
         response = model.chat.completions.create(
             model=MODEL,
             messages=[
@@ -76,7 +74,6 @@ def main() -> None:
         answer = response.choices[0].message.content or ""
         print(f"assistant> {answer}\n")
 
-        # 3. Add both turns, so the next conversation can recall them.
         memory.add(
             [
                 {"id": f"{conversation}-{turn:04d}", "role": "user", "text": message,

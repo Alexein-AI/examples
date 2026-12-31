@@ -19,10 +19,9 @@ server = AgentServer(setup_fnc=prewarm)
 
 @server.rtc_session()
 async def entrypoint(ctx: JobContext) -> None:
-    # Your own id for the caller, which your backend puts in the dispatch's metadata.
     memory = AlexeinMemory.from_job(ctx, metadata_key="alexein_user_id")
     await ctx.connect()
-    if memory.user_id is None:  # none dispatched: one memory per LiveKit identity
+    if memory.user_id is None:
         memory.bind(participant=await ctx.wait_for_participant())
 
     session = AgentSession(
@@ -31,7 +30,7 @@ async def entrypoint(ctx: JobContext) -> None:
         tts="cartesia/sonic-3",
         vad=ctx.proc.userdata["vad"],
     )
-    memory.attach(session)  # saves every turn of this call, for the next one
+    memory.attach(session)
     await session.start(room=ctx.room, agent=AlexeinMemoryAgent(memory, instructions=INSTRUCTIONS))
     await session.generate_reply(instructions="Greet the caller briefly.")
 

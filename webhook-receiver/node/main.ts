@@ -1,12 +1,11 @@
-// Receive Alexein webhooks: verify the signature, answer at once, skip duplicates, then do the work.
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createServer } from "node:http";
 
-const SECRET = process.env.ALEXEIN_WEBHOOK_SECRET!; // the endpoint's signing secret, whsec_...
+const SECRET = process.env.ALEXEIN_WEBHOOK_SECRET!;
 const PORT = Number(process.env.PORT ?? 8000);
 const PATH = "/hooks/alexein";
 
-const seen = new Set<string>(); // event ids handled; keep these in your database in production
+const seen = new Set<string>();
 
 type AlexeinEvent = {
   id: string;
@@ -26,7 +25,6 @@ export function verified(secret: string, header: string, body: Buffer, tolerance
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
 
-// The work, done after the answer. Events carry ids and counts, never an item's words.
 function describe({ type, end_user: user, data }: AlexeinEvent): string {
   switch (type) {
     case "item.landed":
@@ -41,7 +39,7 @@ function describe({ type, end_user: user, data }: AlexeinEvent): string {
       return `${data.erased.items} item(s) erased for ${user}`;
     case "end_user.deleted":
       return `${user}`;
-    default: // webhook.test, and any event added later
+    default:
       return JSON.stringify(data);
   }
 }
@@ -52,12 +50,11 @@ createServer((req, res) => {
   req.on("data", (chunk: Buffer) => chunks.push(chunk));
   req.on("end", () => {
     const body = Buffer.concat(chunks);
-    // Verify before parsing, over the exact bytes received. A non-2xx answer is retried later.
     if (!verified(SECRET, String(req.headers["alexein-signature"] ?? ""), body)) return res.writeHead(400).end();
     const event: AlexeinEvent = JSON.parse(body.toString("utf8"));
     const duplicate = seen.has(event.id);
     seen.add(event.id);
-    res.writeHead(200).end(); // within 15 seconds; a duplicate is answered 200 too, so it is not sent again
+    res.writeHead(200).end();
     if (duplicate) console.log(`${event.type}: ${event.id} seen already, skipped`);
     else console.log(`${event.type}: ${describe(event)}`);
   });

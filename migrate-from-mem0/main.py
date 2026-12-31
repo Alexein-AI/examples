@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 
 from alexein import Memory
 
-FITS = re.compile(r"[!-~](?:[ -~]{0,126}[!-~])?")  # printable ASCII, 1 to 128, no space at either end
+FITS = re.compile(r"[!-~](?:[ -~]{0,126}[!-~])?")
 
 
 def app_user_for(user_id: str) -> str:
@@ -54,8 +54,6 @@ def import_export(memory: Memory, path: str) -> None:
     print("mem0 user id\tapp user id\titems")
     for user_id, items in read_export(path).items():
         app_user = app_user_for(user_id)
-        # The client sends 500 items a request and retries 429 and 503. Every item has an id,
-        # so running this again edits the same items rather than adding copies.
         memory.user(app_user).add(items)
         print(f"{user_id}\t{app_user}\t{len(items)}")
     print("\nKeep this mapping: your app sends the app user id as X-Alexein-User from now on.")

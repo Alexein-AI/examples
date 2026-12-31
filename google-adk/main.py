@@ -12,16 +12,16 @@ from google.genai import types
 
 from alexein.google_adk import AlexeinMemoryService
 
-USER_ID = os.environ.get("APP_USER_ID", "google-adk-user")  # whose memory: set by your code, never the model
+USER_ID = os.environ.get("APP_USER_ID", "google-adk-user")
 
 memory = AlexeinMemoryService()
 agent = LlmAgent(
     name="assistant",
     model=os.environ.get("OPENAI_MODEL", "gpt-5-mini"),
     instruction="You are a helpful assistant. Answer in a few sentences.",
-    before_model_callback=memory.recall,  # recall before the model
-    after_agent_callback=memory.remember,  # save the turn
-    tools=memory.tools(),  # memory_search and memory_open, for what recall did not bring
+    before_model_callback=memory.recall,
+    after_agent_callback=memory.remember,
+    tools=memory.tools(),
 )
 sessions = InMemorySessionService()
 runner = Runner(agent=agent, app_name="memory-example", session_service=sessions, memory_service=memory)

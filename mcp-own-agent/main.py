@@ -25,7 +25,7 @@ async def main(message: str) -> None:
             "url": f"{API}/v1/mcp",
             "headers": {
                 "Authorization": f"Bearer {os.environ['ALEXEIN_API_KEY']}",
-                "X-Alexein-User": os.environ.get("ALEXEIN_USER", "me"),  # "me": your own memory
+                "X-Alexein-User": os.environ.get("ALEXEIN_USER", "me"),
             },
             "timeout": 30,
         },

@@ -8,16 +8,16 @@ from agno.agent import Agent
 from agno.models.openai import OpenAIResponses
 from alexein.agno import AlexeinMemory
 
-USER_ID = os.environ.get("APP_USER_ID", "agno-user")  # whose memory: set by your code, never the model
+USER_ID = os.environ.get("APP_USER_ID", "agno-user")
 
 memory = AlexeinMemory()
 agent = Agent(
     name="Assistant",
     model=OpenAIResponses(id=os.environ.get("OPENAI_MODEL", "gpt-5-mini")),
     instructions=memory.instructions("You are a helpful assistant. Answer in a few sentences."),
-    tools=[memory.tools()],  # memory_search and memory_open, for what recall did not bring
-    pre_hooks=[memory.recall],  # recall before the model
-    post_hooks=[memory.remember],  # save the turn
+    tools=[memory.tools()],
+    pre_hooks=[memory.recall],
+    post_hooks=[memory.remember],
 )
 
 

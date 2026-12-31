@@ -9,7 +9,7 @@ from agent_framework import Agent
 from agent_framework.openai import OpenAIChatCompletionClient
 from alexein.agent_framework import AlexeinContextProvider
 
-USER_ID = os.environ.get("APP_USER_ID", "agent-framework-user")  # whose memory: set by your code, never the model
+USER_ID = os.environ.get("APP_USER_ID", "agent-framework-user")
 
 model = OpenAIChatCompletionClient(
     model=os.environ.get("OPENAI_MODEL", "gpt-5-mini"),
@@ -20,8 +20,8 @@ agent = Agent(
     model,
     instructions="You are a helpful assistant. Answer in a few sentences.",
     name="Assistant",
-    context_providers=[memory],  # recall before the model, save the turn after the run
-    tools=memory.tools(),  # memory_search and memory_open, for what recall did not bring
+    context_providers=[memory],
+    tools=memory.tools(),
 )
 
 
