@@ -7,33 +7,27 @@ type Turn = { role: "user" | "assistant"; content: string };
 type Body = { userId: string; conversation: string; messages: Turn[] };
 
 export async function POST(request: Request) {
-  // Both keys stay on the server. failOpen: if memory is down, the chat still answers, without it.
   const memory = new Memory({ failOpen: true, integration: "nextjs-chat" });
   const openai = new OpenAI();
   const { userId, conversation, messages } = (await request.json()) as Body;
   const message = messages.at(-1)!.content;
-  // In a real app the user id comes from your sign-in, never from the browser.
   const user = memory.user(userId);
 
-  // 1. Search this user's memory with their message, before the model answers.
   const found = await user.search(message);
   const cited = found.memories.filter((m) => m.type !== "known");
 
-  // 2. Ask the model, with what memory found in the system prompt.
   const completion = await openai.chat.completions.create({
     model: MODEL,
     messages: [{ role: "system", content: systemPrompt(found) }, ...messages],
   });
   const raw = completion.choices[0]?.message.content ?? "";
 
-  // The model cites memories as [1], [2]: show those under the answer, with their dates.
   const numbers = new Set([...raw.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])));
   const sources = cited
     .filter((_, i) => numbers.has(i + 1))
     .map((m) => ({ ref: m.ref, text: m.text, date: m.type === "excerpt" ? m.date : null }));
   const reply = raw.replace(/\s*\[\d+\]/g, "");
 
-  // 3. Save both turns. Ids are <conversation>-<turn>, so a retry edits instead of copying.
   const turn = messages.length - 1;
   await user.add([
     {
@@ -55,7 +49,6 @@ export async function POST(request: Request) {
   return Response.json({ reply, sources });
 }
 
-// Notes first, then each memory in the order search returned it, numbered so the model can cite it.
 function systemPrompt(found: SearchResult): string {
   const lines: string[] = [];
   if (found.notes.length) lines.push("How to read the memory:", ...found.notes, "");

@@ -6,7 +6,7 @@ import sys
 from alexein.crewai import AlexeinMemory
 from crewai import Agent, Crew, Task
 
-USER_ID = os.environ.get("APP_USER_ID", "crewai-user")  # whose memory: set by your code, never the model
+USER_ID = os.environ.get("APP_USER_ID", "crewai-user")
 
 memory = AlexeinMemory()
 
@@ -23,7 +23,6 @@ plan = Task(
     agent=planner,
 )
 
-# CrewAI recalls the user's memory before the task and saves what the task found after it.
 crew = Crew(agents=[planner], tasks=[plan], memory=memory, before_kickoff_callbacks=[memory.whose])
 
 if __name__ == "__main__":

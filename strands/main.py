@@ -7,7 +7,7 @@ from alexein.strands import AlexeinHooks
 from strands import Agent
 from strands.models.openai_responses import OpenAIResponsesModel
 
-USER_ID = os.environ.get("APP_USER_ID", "strands-user")  # whose memory: set by your code, never the model
+USER_ID = os.environ.get("APP_USER_ID", "strands-user")
 
 
 def main(message: str) -> None:
@@ -16,8 +16,8 @@ def main(message: str) -> None:
         name="Assistant",
         model=OpenAIResponsesModel(model_id=os.environ.get("OPENAI_MODEL", "gpt-5-mini")),
         system_prompt="You are a helpful assistant. Answer in a few sentences.",
-        hooks=[memory],  # recall before each invocation, save the turn after it
-        tools=memory.tools(),  # memory_search and memory_open, for what recall did not bring
+        hooks=[memory],
+        tools=memory.tools(),
         callback_handler=None,
     )
     result = agent(message)

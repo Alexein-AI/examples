@@ -1,5 +1,3 @@
-// A terminal chat where the model decides when to search and save memory, through two tools.
-// Type a message; /new starts a fresh conversation (memory stays); /exit quits.
 import { Memory } from "@alexein/sdk";
 import OpenAI from "openai";
 import { createInterface } from "node:readline/promises";
@@ -7,7 +5,6 @@ import { createInterface } from "node:readline/promises";
 const openai = new OpenAI();
 const MODEL = process.env.OPENAI_MODEL ?? "gpt-5-mini";
 
-// Whose memory the tools reach is fixed here, by your code. No tool takes a user id.
 const user = new Memory().user(process.env.APP_USER_ID ?? "openai-tools-user");
 
 const tools: OpenAI.ChatCompletionTool[] = [
@@ -60,7 +57,6 @@ let messages: OpenAI.ChatCompletionMessageParam[] = [{ role: "system", content: 
 
 async function reply(text: string): Promise<string> {
   messages.push({ role: "user", content: text });
-  // Let the model call tools until it answers in words.
   for (;;) {
     const completion = await openai.chat.completions.create({ model: MODEL, messages, tools });
     const message = completion.choices[0]!.message;

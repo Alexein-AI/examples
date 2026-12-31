@@ -1,31 +1,27 @@
-// A LangGraph.js chat with long-term memory: recall -> agent -> remember.
-// Type a message; /new starts a fresh conversation (memory stays); /exit quits.
 import { AlexeinMemory, MemoryAnnotation, MemoryContext } from "@alexein/sdk/langgraph";
 import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 import { END, MemorySaver, START, StateGraph } from "@langchain/langgraph";
 import { ChatOpenAI } from "@langchain/openai";
 import { createInterface } from "node:readline/promises";
 
-const memory = new AlexeinMemory(); // reads ALEXEIN_API_KEY
+const memory = new AlexeinMemory();
 const model = new ChatOpenAI({ model: process.env.OPENAI_MODEL ?? "gpt-5-mini" });
 
 async function agent(state: typeof MemoryAnnotation.State) {
-  // memory.prompt(state) is what recall found, ready for the system prompt.
   const system = "You are a helpful assistant. Keep replies short.\n\n" + memory.prompt(state);
   return { messages: [await model.invoke([new SystemMessage(system), ...state.messages])] };
 }
 
 const graph = new StateGraph(MemoryAnnotation, MemoryContext)
-  .addNode("recall", memory.recall) // what memory holds for the latest message
+  .addNode("recall", memory.recall)
   .addNode("agent", agent)
-  .addNode("remember", memory.remember) // save the turn
+  .addNode("remember", memory.remember)
   .addEdge(START, "recall")
   .addEdge("recall", "agent")
   .addEdge("agent", "remember")
   .addEdge("remember", END)
-  .compile({ checkpointer: new MemorySaver() }); // the conversation so far; memory is what outlives it
+  .compile({ checkpointer: new MemorySaver() });
 
-// Whose memory is read is decided by your code: the run's context, never the model.
 const context = { user_id: process.env.APP_USER_ID ?? "langgraph-user" };
 let threadId = crypto.randomUUID();
 

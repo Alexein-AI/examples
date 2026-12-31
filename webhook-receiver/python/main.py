@@ -9,14 +9,14 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-SECRET = os.environ["ALEXEIN_WEBHOOK_SECRET"]  # the endpoint's signing secret, whsec_...
+SECRET = os.environ["ALEXEIN_WEBHOOK_SECRET"]
 PORT = int(os.environ.get("PORT", "8000"))
 PATH = "/hooks/alexein"
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 log = logging.info
 
-seen: set[str] = set()  # event ids handled; keep these in your database in production
+seen: set[str] = set()
 seen_lock = threading.Lock()
 
 
@@ -44,7 +44,7 @@ def handle(event: dict) -> None:
         log(f"{kind}: {data['erased']['items']} item(s) erased for {user}")
     elif kind == "end_user.deleted":
         log(f"{kind}: {user}")
-    else:  # webhook.test, and any event added later
+    else:
         log(f"{kind}: {json.dumps(data)}")
 
 
@@ -53,14 +53,13 @@ class Receiver(BaseHTTPRequestHandler):
         if self.path != PATH:
             return self.answer(404)
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
-        # Verify before parsing, over the exact bytes received. A non-2xx answer is retried later.
         if not verified(SECRET, self.headers.get("Alexein-Signature", ""), body):
             return self.answer(400)
         event = json.loads(body)
         with seen_lock:
             duplicate = event["id"] in seen
             seen.add(event["id"])
-        self.answer(200)  # within 15 seconds; a duplicate is answered 200 too, so it is not sent again
+        self.answer(200)
         if duplicate:
             log(f"{event['type']}: {event['id']} seen already, skipped")
         else:
@@ -71,7 +70,7 @@ class Receiver(BaseHTTPRequestHandler):
         self.send_header("Content-Length", "0")
         self.end_headers()
 
-    def log_message(self, *args: object) -> None:  # keep the output to the events
+    def log_message(self, *args: object) -> None:
         pass
 
 

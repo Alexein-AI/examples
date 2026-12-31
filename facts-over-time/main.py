@@ -15,7 +15,6 @@ def days_ago(n: int) -> str:
     return (date.today() - timedelta(days=n)).isoformat()
 
 
-# Three things Alice said over two years, each in a conversation of its own, dated when she said it.
 MOVES = [
     {"id": "move-1", "session": "chat-1", "at": days_ago(730), "text": "I live in Berlin now, I started at Initech this week."},
     {"id": "move-2", "session": "chat-2", "at": days_ago(300), "text": "I just moved to Lisbon for the new job at Acme."},

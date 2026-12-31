@@ -22,7 +22,7 @@ def add(user, folder: Path) -> None:
         text = path.read_text(encoding="utf-8")
         heading = re.match(r"#\s+(.+)", text)
         items.append({
-            "id": path.as_posix(),  # the same path again is an edit of this document, never a copy
+            "id": path.as_posix(),
             "kind": "document",
             "title": heading.group(1).strip() if heading else path.stem,
             "text": text,
@@ -61,7 +61,6 @@ def ask(user, question: str) -> None:
     answer = reply.choices[0].message.content or ""
     print(answer)
 
-    # An excerpt of a document starts with its title: show the title of each one cited.
     cited = [m for m in result.memories if not isinstance(m, Known) and m.ref in answer]
     if cited:
         print("\nSources:")

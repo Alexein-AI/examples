@@ -8,7 +8,7 @@ from alexein import Memory
 from openai import OpenAI
 
 MODEL = os.environ.get("OPENAI_MODEL", "gpt-5-mini")
-USER_ID = os.environ.get("APP_USER_ID", "openai-tools-user")  # set by your code, never by the model
+USER_ID = os.environ.get("APP_USER_ID", "openai-tools-user")
 
 memory = Memory().user(USER_ID)
 model = OpenAI()
@@ -43,7 +43,6 @@ TOOLS = [
 
 
 def run_tool(name: str, args: dict) -> str:
-    # The tools take no user: whose memory is fixed above, so the model cannot reach anyone else's.
     if name == "memory_search":
         found = memory.search(args["query"])
         return found.context() or "Nothing remembered about that."

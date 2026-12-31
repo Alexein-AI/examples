@@ -8,7 +8,6 @@ type Message = { role: "user" | "assistant"; content: string; sources?: Source[]
 const newConversation = () => `conv-${crypto.randomUUID().slice(0, 8)}`;
 
 export default function Chat() {
-  // The demo lets you pick the app user. A real app takes it from its sign-in, on the server.
   const [userId, setUserId] = useState("nextjs-demo-user");
   const [conversation, setConversation] = useState(newConversation);
   const [messages, setMessages] = useState<Message[]>([]);
